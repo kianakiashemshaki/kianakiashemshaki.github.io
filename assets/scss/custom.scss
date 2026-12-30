@@ -1,0 +1,170 @@
+// Personal homepage, scoped to the section IDs. Uses the theme's light and dark palettes.
+#about #profile {
+  padding-top: 0;
+  padding-bottom: 1.25rem;
+}
+#about #profile .avatar {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+#about .portrait-title h2 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin-top: 1rem;
+}
+#about .portrait-title h3 { line-height: 1.45; }
+#about #profile .network-icon {
+  gap: .6rem;
+  margin-top: .55rem;
+}
+#about #profile .network-icon li { margin-right: 0; }
+#about .network-icon .big-icon { font-size: 1.7rem; }
+#about .article-style p { line-height: 1.65; }
+#about .article-style { margin-bottom: 1.25rem; }
+#about .ul-edu li + li, #about .ul-interests li + li { margin-top: .35rem; }
+#about .ul-edu li p.course, #about .ul-edu li p.institution { line-height: 1.45; }
+#about .section-subheading { margin-bottom: .65rem; }
+#about h1, #teaching h1, #publications h1, #contact h1 { margin-top: 0; }
+#about .portrait-title h2, #about .portrait-title h3,
+#publications .kia-publications, #teaching .kia-teaching-card, #honors .card-body {
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: none;
+}
+#about a, #publications a:not(.btn), #teaching a, #research .card a,
+#industry .card a, #honors .card a, #contact .kia-contact-list a {
+  color: #155ea5;
+  text-decoration: none;
+}
+.dark #about a, .dark #publications a:not(.btn), .dark #teaching a, .dark #research .card a,
+.dark #industry .card a, .dark #honors .card a, .dark #contact .kia-contact-list a {
+  color: #a4d4ff;
+}
+#about a:hover, #publications a:not(.btn):hover, #teaching a:hover, #research .card a:hover,
+#industry .card a:hover, #honors .card a:hover, #contact .kia-contact-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+#about a:focus-visible, #publications a:focus-visible, #teaching a:focus-visible, #contact a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: .2rem;
+}
+#publications .kia-paper h2 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin: 0 0 .45rem;
+  line-height: 1.45;
+}
+#publications .kia-paper + .kia-paper {
+  margin-top: 1.45rem;
+  padding-top: 1.45rem;
+  border-top: 1px solid rgba(120, 135, 150, .35);
+}
+.kia-authors { font-size: .93rem; line-height: 1.5; }
+.kia-venue, .kia-term {
+  display: block;
+  font-size: .83rem;
+  line-height: 1.55;
+  color: #535e68;
+  margin-top: .15rem;
+}
+.dark .kia-venue, .dark .kia-term { color: #c2c9d1; }
+.kia-paper-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .6rem;
+}
+#publications .kia-paper-actions .btn { margin: 0; }
+#publications .kia-scholar {
+  display: inline-block;
+  margin-top: 1.45rem;
+  font-size: .95rem;
+  font-weight: 600;
+}
+#publications .kia-scholar i { margin-left: .22rem; }
+#research .exp-company, #industry .exp-company {
+  line-height: 1.42;
+  font-size: 1rem;
+}
+#research .card-text, #industry .card-text, #volunteering .card-text, #honors .card-text,
+#research .card-text p, #industry .card-text p, #volunteering .card-text p, #honors .card-text p {
+  font-size: .9rem !important;
+  line-height: 1.6;
+  text-align: left;
+}
+#research .card-text ul, #industry .card-text ul, #volunteering .card-text ul {
+  padding-left: 1.2rem;
+  margin-bottom: 0;
+}
+#research .card-text p, #honors .card-text p { margin-bottom: .5rem; }
+#research .card-text p + ul { margin-top: 0; }
+#research .card-text li + li, #industry .card-text li + li, #volunteering .card-text li + li {
+  margin-top: .3rem;
+}
+#honors .card-text { margin-top: .75rem; }
+#honors .card-text p:last-child { margin-bottom: 0; }
+#honors .card + .card { margin-top: 1.25rem; }
+#honors .card-title { font-size: 1.04rem; line-height: 1.4; }
+#honors .card-subtitle { line-height: 1.5; font-size: .86rem; }
+.kia-role { display: flex; align-items: flex-start; gap: .9rem; }
+.kia-role > img { object-fit: contain; flex-shrink: 0; }
+.kia-role h2 { font-size: 1.1rem; line-height: 1.35; margin: 0 0 .2rem; font-weight: 650; }
+.kia-school { display: inline-block; font-size: 1rem; line-height: 1.4; }
+.kia-instructor {
+  border-top: 1px solid rgba(120, 135, 150, .35);
+  padding-top: 1.15rem;
+  margin-top: 1.25rem;
+}
+.kia-instructor h3 { font-size: 1rem; line-height: 1.4; margin: 0 0 .85rem; font-weight: 650; }
+.kia-course-list, .kia-contact-list { list-style: none; padding: 0; margin: 0; }
+.kia-course-list li + li { margin-top: .9rem; }
+.kia-course-list a { font-size: .94rem; font-weight: 550; line-height: 1.45; display: inline-block; }
+.kia-contact-list li { display: flex; align-items: center; gap: 1rem; line-height: 1.5; }
+.kia-contact-list li + li { margin-top: 1rem; }
+.kia-contact-list i { width: 1.65rem; flex: 0 0 1.65rem; font-size: 1.45rem; text-align: center; }
+.kia-contact-list a, .kia-contact-list span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 991.98px) {
+  #publications .section-heading, #teaching .section-heading, #contact .section-heading { text-align: center; margin-bottom: 1.3rem; }
+  #about .article-style { margin-bottom: 1.15rem; }
+  #about h1 { text-align: center; }
+  #about #profile { padding-bottom: 1.65rem; }
+}
+@media (max-width: 575.98px) {
+  #about #profile .avatar { width: 210px; }
+  #about .portrait-title h2 { font-size: 1.45rem; }
+  #about .ul-interests { margin-bottom: 1.4rem !important; }
+  #teaching .card-body, #honors .card-body { padding: 1rem; }
+  .kia-role { gap: .65rem; }
+  .kia-role > img { width: 42px; height: 42px; }
+  .kia-role h2 { font-size: 1rem; }
+  .kia-contact-list li { gap: .7rem; }
+  .kia-contact-list i { width: 1.35rem; flex-basis: 1.35rem; font-size: 1.2rem; }
+}
+
+/* Local blocks share the same two-column layout as the main landing page. */
+#research .section-heading, #industry .section-heading, #honors .section-heading,
+#volunteering .section-heading, #skills .section-heading { margin-top: 0; }
+#research .section-heading h1, #industry .section-heading h1, #honors .section-heading h1,
+#volunteering .section-heading h1, #skills .section-heading h1 { margin-top: 0; }
+#research .card-body, #industry .card-body, #volunteering .card-body, #honors .card-body {
+  min-width: 0; overflow-wrap: anywhere; word-break: normal;
+}
+#research .card-body .d-flex > div:first-child, #industry .card-body .d-flex > div:first-child,
+#volunteering .card-body .d-flex > div:first-child, #honors .card-body .d-flex > div:first-child {
+  flex: 0 0 auto;
+}
+.wg-kia-experience .exp-title, #honors .exp-title {font-weight: 700;line-height: 1.4;}
+.wg-kia-experience .exp-company, #honors .card-subtitle {font-weight: 400;line-height: 1.45;}
+.wg-kia-experience .exp-meta {font-size: .86rem;line-height: 1.5;margin-top: .15rem;}
+.wg-kia-experience .card-text {margin-top: .8rem;}
+.wg-kia-experience .card-text p:last-child {margin-bottom: 0;}
+#honors .kia-award-link {display: inline-block; font-size: .9rem; font-weight: 500; margin-top: .6rem;}
+@media (max-width: 991.98px) {
+  #research .section-heading, #industry .section-heading, #honors .section-heading,
+  #volunteering .section-heading {text-align: center; margin-bottom: 1.3rem;}
+}

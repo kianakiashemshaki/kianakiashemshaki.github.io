@@ -1,0 +1,20 @@
+{{- $data := .wcBlock.content -}}
+<div class="row align-items-start">
+  <div class="col-12 col-lg-4 section-heading">
+    <h1>{{ $data.title }}</h1>
+  </div>
+  <div class="col-12 col-lg-8">
+    <ul class="kia-contact-list">
+      {{ range $data.items }}
+      <li>
+        <i class="{{ .icon }}" aria-hidden="true"></i>
+        {{ if .link }}
+          <a href="{{ .link }}"{{ if hasPrefix .link "https://" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .name }}</a>
+        {{ else }}
+          <span>{{ .name }}</span>
+        {{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+{{- $data := .wcBlock.content -}}
+{{- $profile := site.GetPage "/authors/admin" -}}
+<div class="row align-items-start">
+  <div class="col-12 col-lg-4 section-heading">
+    <h1>{{ $data.title }}</h1>
+  </div>
+  <div class="col-12 col-lg-8">
+    <div class="kia-publications">
+      {{ range $data.papers }}
+        {{- $paper := site.GetPage .path -}}
+        {{- $href := .url -}}
+        {{- if $paper }}{{ $href = $paper.RelPermalink }}{{ end -}}
+        <article class="kia-paper">
+          <h2><a href="{{ $href }}">{{ .title }}</a></h2>
+          <div class="kia-authors">
+            {{- range $i, $name := .authors -}}
+              {{- if $i }}, {{ end -}}
+              {{- if and $profile (eq $name $profile.Title) -}}
+                <strong>{{ $name }}</strong>
+              {{- else -}}
+                {{- $name -}}
+              {{- end -}}
+            {{- end -}}
+          </div>
+          <div class="kia-venue">{{ .venue }} · {{ .year }}</div>
+          <div class="kia-paper-actions">
+            {{ if $paper }}
+              {{ partial "page_links" (dict "page" $paper "is_list" 1) }}
+            {{ else }}
+              <a href="{{ .url }}" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener noreferrer">View paper</a>
+            {{ end }}
+          </div>
+        </article>
+      {{ end }}
+      <a class="kia-scholar" href="{{ $data.scholar }}" target="_blank" rel="noopener noreferrer">View all publications on Google Scholar <i class="fas fa-angle-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</div>

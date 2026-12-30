@@ -1,0 +1,91 @@
+{{/* Adapted from Wowchemy v5.9.0.
+MIT License
+
+Copyright (c) 2016-present George Cushen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/}}
+{{/* Wowchemy Blocks: Accomplishments */}}
+{{/* Documentation: https://wowchemy.com/blocks/ */}}
+{{/* License: https://github.com/wowchemy/wowchemy-hugo-themes/blob/main/LICENSE.md */}}
+
+{{/* Initialise */}}
+
+{{ $block := .wcBlock }}
+<div class="row align-items-start">
+  <div class="col-12 col-lg-4 section-heading"><h1>{{ $block.content.title }}</h1></div>
+
+<!-- Accomplishments widget -->
+<div class="col-12 col-lg-8">
+
+
+  {{ if $block.content.items }}
+  {{ range $idx, $key := $block.content.items }}
+    <div class="card experience course">
+      <div class="card-body">
+        {{- $icon := .icon | default (replace (lower .organization) " " "_") }}
+        {{- $svg_icon := resources.Get (printf "media/icons/brands/%s.svg" $icon) -}}
+        {{- if $svg_icon }}
+        <div class="d-flex align-content-start">
+          <div class="mr-2 mb-2">
+            {{- with .organization_url}}<a href="{{.}}" target="_blank" rel="noopener">{{end -}}
+            <img src="{{ $svg_icon.RelPermalink }}" width="56" height="56" alt="{{.organization | plainify}}" loading="lazy">
+            {{- with .organization_url}}</a>{{end -}}
+          </div>
+          <div>
+        {{ end }}
+
+            {{- with .url -}}<a href="{{.}}" target="_blank" rel="noopener">{{- end -}}
+            <div class="section-subheading card-title exp-title my-0">{{.title | markdownify | emojify}}</div>
+            {{- with .url -}}</a>{{- end -}}
+
+            <div class="card-subtitle my-0 article-metadata">
+              {{- with .organization_url}}<a href="{{.}}" target="_blank" rel="noopener">{{end -}}
+              {{- .organization | markdownify | emojify -}}
+              {{- with .organization_url}}</a>{{end -}}
+
+              <span aria-hidden="true"> · </span>
+
+              {{ (time .date_start) | time.Format ($block.content.date_format | default "Jan 2006") }}
+              {{ if .date_end}}
+              – {{ (time .date_end) | time.Format ($block.content.date_format | default "Jan 2006") }}
+              {{end}}
+            </div>
+
+        {{- if $svg_icon}}
+          </div>
+        </div>
+        {{end}}
+
+        {{with .description}}
+          <div class="card-text">{{. | markdownify}}</div>
+        {{end}}
+
+        {{ with .linkedin_url }}
+          <a class="card-link kia-award-link" href="{{.}}" target="_blank" rel="noopener noreferrer" aria-label="View {{ $key.title }} on LinkedIn">
+            View on LinkedIn
+          </a>
+        {{ end }}
+      </div>
+    </div>
+  {{end}}
+  {{end}}
+</div>
+
+</div>

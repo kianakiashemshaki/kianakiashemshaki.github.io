@@ -1,0 +1,220 @@
+{{/* Adapted from the Wowchemy v5.9.0 biography block.
+The MIT License (MIT)
+
+Copyright (c) 2016-present George Cushen (https://georgecushen.com/)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/}}
+{{/* Wowchemy Blocks: About */}}
+{{/* Documentation: https://wowchemy.com/blocks/ */}}
+{{/* License: https://github.com/wowchemy/wowchemy-hugo-themes/blob/main/LICENSE.md */}}
+
+{{/* Initialise */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+
+{{ $author := "" }}
+{{ if .author }}
+  {{ $author = .author }}
+{{ else }}
+  {{ $author = $block.content.username }}
+{{end}}
+
+{{ $person_page_path := (printf "/authors/%s" $author) }}
+{{ $person_page := site.GetPage $person_page_path }}
+{{ if not $person_page }}
+  {{ errorf "Could not find an author page at `%s`. Please check the value of `author` in your About widget and create an associated author page if one does not already exist. See https://wowchemy.com/docs/page-builder/#about " $person_page_path }}
+{{end}}
+{{ $person := $person_page.Params }}
+{{ $avatar := ($person_page.Resources.ByType "image").GetMatch "*avatar*" }}
+{{ $avatar_shape := site.Params.features.avatar.shape | default "circle" }}
+
+{{ if eq $author "admin" }}
+<style>
+  #profile .kia-portrait {
+    display: block;
+    width: 270px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    border: 0;
+    padding: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 0%;
+  }
+  .kia-about-facts .section-subheading {
+    line-height: 1.35;
+    font-size: 1.05rem;
+    text-wrap: balance;
+  }
+  .kia-about-facts ul.kia-interest-list {
+    margin-left: 0;
+    padding-left: 1.5rem;
+    list-style: disc outside;
+  }
+  .kia-about-facts ul.kia-interest-list li {
+    display: list-item;
+    list-style-type: disc;
+    padding-left: 0;
+    margin-top: 0;
+  }
+  .kia-about-facts .ul-edu .description p { margin: 0; }
+  .kia-about-facts .ul-edu .description .kia-study-period {
+    margin: .1rem 0;
+    font-size: .83rem;
+    line-height: 1.5;
+    opacity: .85;
+  }
+  .kia-about-facts .ul-edu li + li { margin-top: .85rem; }
+  .kia-about-facts .institution a { text-underline-offset: .15em; }
+  @media (max-width: 767.98px) {
+    .kia-about-facts .ul-interests { margin-bottom: 1.4rem !important; }
+  }
+  @media (max-width: 575.98px) {
+    #profile .kia-portrait { width: 210px; }
+  }
+</style>
+{{ end }}
+<!-- About widget -->
+<div class="row">
+  <div class="col-12 col-lg-4">
+    <div id="profile">
+
+      {{ if site.Params.features.avatar.gravatar }}
+      <img class="avatar {{if eq $avatar_shape "square"}}avatar-square{{else}}avatar-circle{{end}}" src="https://s.gravatar.com/avatar/{{ md5 $person.email }}?s=270')" alt="{{$person_page.Title}}">
+      {{ else if $avatar }}
+      {{ if and (eq $author "admin") (eq $avatar_shape "circle") }}
+      {{ $avatar_image := $avatar.Fit "640x900" }}
+      <img class="kia-portrait" src="{{ $avatar_image.RelPermalink }}" alt="{{ $person_page.Title }}"
+        width="270" height="270" fetchpriority="high">
+      {{ else }}
+      {{ $avatar_image := $avatar.Fill "270x270 Center" }}
+      <img class="avatar {{if eq $avatar_shape "square"}}avatar-square{{else}}avatar-circle{{end}}"
+           width="{{ $avatar_image.Width }}" height="{{ $avatar_image.Height }}"
+           src="{{ $avatar_image.RelPermalink }}" alt="{{$person_page.Title}}">
+      {{ end }}
+      {{ end }}
+
+      <div class="portrait-title">
+
+        <h2>
+          {{- if $person.name_pronunciation -}}
+            <ruby>
+              <rb>{{ $person_page.Title }}</rb>
+              <rt>{{ $person.name_pronunciation }}</rt>
+            </ruby>
+          {{- else -}}
+            {{- $person_page.Title -}}
+          {{- end -}}
+        </h2>
+
+        {{ with $person.role }}<h3>{{ . | markdownify | emojify }}</h3>{{ end }}
+
+        {{ range $person.organizations }}
+        <h3>
+          {{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}
+          <span>{{ .name }}</span>
+          {{ if .url }}</a>{{ end }}
+        </h3>
+        {{ end }}
+      </div>
+
+      <ul class="network-icon">
+        {{ range $person.social }}
+        {{ $pack := or .icon_pack "fas" }}
+        {{ $pack_prefix := $pack }}
+        {{ if in (slice "fab" "fas" "far" "fal") $pack }}
+          {{ $pack_prefix = "fa" }}
+        {{ end }}
+        {{ $link := .link }}
+        {{ $scheme := (urls.Parse $link).Scheme }}
+        {{ $target := "" }}
+        {{ if not $scheme }}
+          {{ $link = .link | relLangURL }}
+        {{ else if in (slice "http" "https") $scheme }}
+          {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
+        {{ end }}
+        <li>
+          <a href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }} aria-label="{{ .label | default .icon }}">
+            <i class="{{ $pack }} {{ $pack_prefix }}-{{ .icon }} big-icon"></i>
+          </a>
+        </li>
+        {{ end }}
+      </ul>
+
+    </div>
+  </div>
+  <div class="col-12 col-lg-8">
+
+    {{/* Only display widget title in explicit instances of about widget, not in author pages. */}}
+    {{ with $block.content.title }}<h1>{{ . | markdownify | emojify }}</h1>{{ end }}
+
+    {{ with $person_page.Content }}
+    <div class="article-style">
+      {{ . }}
+    </div>
+    {{ end }}
+
+    <div class="row kia-about-facts">
+
+      {{ with $person.interests }}
+      <div class="col-md-5">
+        <div class="section-subheading">{{ $person.interests_title | default (i18n "interests") }}</div>
+        <ul class="ul-interests kia-interest-list mb-0">
+          {{ range . }}
+          <li>
+            {{ . | markdownify | emojify }}
+          </li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ end }}
+
+      {{ with $person.education }}
+      <div class="col-md-7">
+        <div class="section-subheading">{{ i18n "education" | markdownify }}</div>
+        <ul class="ul-edu fa-ul mb-0">
+          {{ range .courses }}
+          <li>
+            <i class="fa-li fa-solid fa-graduation-cap"></i>
+            <div class="description">
+              {{ $school := .institution }}
+              <p class="course">{{ .course }}{{ if not .start_term }}{{ with .year }}, {{ . }}{{ end }}{{ end }}</p>
+              {{ if and .start_term .end_term }}
+              <p class="kia-study-period">
+                <time datetime="{{ .date_start }}">{{ .start_term }}</time> – <time datetime="{{ .date_end }}">{{ .end_term }}</time>
+              </p>
+              {{ end }}
+              <p class="institution">
+                {{ with .institution_url }}
+                <a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $school }} — View degree on Parchment">{{ $school }}</a>
+                {{ else }}{{ $school }}{{ end }}
+              </p>
+            </div>
+          </li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ end }}
+
+    </div>
+  </div>
+</div>
+

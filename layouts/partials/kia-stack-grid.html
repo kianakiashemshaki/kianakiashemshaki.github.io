@@ -1,0 +1,39 @@
+{{ $skills := slice
+  (dict "name" "Python" "icon" "python")
+  (dict "name" "Bash" "icon" "bash")
+  (dict "name" "PowerShell" "icon" "powershell")
+  (dict "name" "Git" "icon" "git" "ext" "webp")
+  (dict "name" "Windows" "icon" "windows")
+  (dict "name" "Linux" "icon" "linux")
+  (dict "name" "Kali Linux" "icon" "kali")
+  (dict "name" "Azure" "icon" "azure")
+  (dict "name" "AWS" "icon" "aws")
+  (dict "name" "Active Directory" "icon" "activedirectory")
+  (dict "name" "Microsoft Entra ID" "icon" "entra-id" "ext" "webp")
+  (dict "name" "Microsoft Intune" "icon" "intune")
+  (dict "name" "Jamf" "icon" "jamf")
+  (dict "name" "Grafana" "icon" "grafana")
+  (dict "name" "Splunk" "icon" "splunk")
+  (dict "name" "ELK Stack" "icon" "elastic")
+  (dict "name" "CrowdStrike" "icon" "crowdstrike")
+  (dict "name" "Tenable" "icon" "tenable" "ext" "png")
+  (dict "name" "Nessus" "icon" "nessus")
+  (dict "name" "Wireshark" "icon" "wireshark")
+  (dict "name" "FTK Imager" "icon" "ftk-imager" "ext" "webp")
+  (dict "name" "Autopsy" "icon" "autopsy" "ext" "webp")
+  (dict "name" "ServiceNow" "icon" "servicenow")
+  (dict "name" "Jira" "icon" "jira")
+}}
+<link rel="stylesheet" href="{{ "media/tech/stack.css" | relURL }}">
+<div class="tech-layout">
+  <ul class="tech-grid" role="list">
+    {{ range $skills }}
+    <li class="tech-item">
+      <span class="tech-mark">
+        <img class="tech-{{ .icon }}" src="{{ printf "media/tech/%s.%s" .icon (default "svg" .ext) | relURL }}" alt="" width="48" height="48" loading="lazy">
+      </span>
+      <span class="tech-name">{{ .name }}</span>
+    </li>
+    {{ end }}
+  </ul>
+</div>
