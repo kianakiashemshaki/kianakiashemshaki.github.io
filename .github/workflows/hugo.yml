@@ -1,0 +1,62 @@
+name: Publish Kiana's Hugo site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: Install Hugo Extended 0.119.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          release="https://github.com/gohugoio/hugo/releases/download/v0.119.0"
+          file=hugo_extended_0.119.0_linux-amd64.tar.gz
+          curl -fsSL --retry 3 -o "$file" "$release/$file"
+          curl -fsSL --retry 3 -o sums.txt "$release/hugo_0.119.0_checksums.txt"
+          grep -F "$file" sums.txt | sha256sum -c -
+          tar -xzf "$file" hugo
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Build and check the public site
+        run: |
+          hugo version
+          go mod download
+          hugo --baseURL "https://kianakiashemshaki.github.io/" --destination public
+          test -s public/index.html
+          test -s public/uploads/cv.html
+          test -s public/uploads/resume.pdf
+          test -s public/publication/secure-coding/index.html
+          test -s public/publication/windows-forensics/index.html
+          grep -q 'href="/uploads/cv.html"' public/index.html
+          grep -q 'media/icon_.*32x32' public/index.html
+          test -z "$(find public -name 'KianaCV1.pdf' -o -name 'Image')"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
